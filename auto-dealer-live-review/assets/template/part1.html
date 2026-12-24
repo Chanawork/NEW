@@ -1,0 +1,533 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>抖音直播话术复盘报告</title>
+<style>
+  :root{
+    --bg:#f5f7fa; --card:#ffffff; --border:#e4e7ec; --border-strong:#cfd5df;
+    --text:#1d2939; --muted:#667085; --faint:#98a2b3;
+    --navy:#1d3b5a; --navy-soft:#eef4fa; --navy-border:#bfd3e8;
+    --red:#b42318; --red-bg:#fef4f2; --red-border:#f3c2bb;
+    --green:#067647; --green-bg:#eefcf4; --green-border:#b7e7cd;
+    --amber:#b54708; --amber-bg:#fffaeb; --amber-border:#f8db9e;
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{margin:0;background:var(--bg);color:var(--text);font-family:"PingFang SC","Microsoft YaHei",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;font-size:13.5px;line-height:1.6;-webkit-font-smoothing:antialiased;}
+  button{font-family:inherit;cursor:pointer;}
+  .wrap{max-width:1320px;margin:0 auto;padding:0 24px 56px;}
+  .topbar{background:#fff;border-bottom:1px solid var(--border);border-top:3px solid var(--navy);}
+  .topbar-inner{max-width:1320px;margin:0 auto;padding:16px 24px 14px;display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;}
+  h1{font-size:20px;margin:0 0 6px;font-weight:700;letter-spacing:.2px;color:var(--text);}
+  .meta-row{display:flex;flex-wrap:wrap;gap:4px 14px;color:var(--muted);font-size:12px;}
+  .meta-pill{background:var(--bg);border:1px solid var(--border);padding:0 6px;border-radius:4px;color:#344054;}
+  .top-actions{display:flex;gap:8px;flex-wrap:wrap;align-items:center;}
+  .btn{border:1px solid var(--border-strong);background:#fff;color:var(--text);border-radius:6px;padding:6px 12px;font-size:12.5px;font-weight:600;transition:all .15s;}
+  .btn:hover{border-color:var(--navy);color:var(--navy);}
+  .btn-sm{padding:3px 9px;font-size:12px;}
+  .btn-primary{background:var(--navy);border-color:var(--navy);color:#fff;}
+  .btn-primary:hover{background:#152d46;color:#fff;border-color:#152d46;}
+  .btn-red{background:var(--red);border-color:var(--red);color:#fff;}
+  .btn-red:hover{background:#921b12;border-color:#921b12;color:#fff;}
+  .btn-link{border:none;background:transparent;color:var(--navy);font-size:12px;font-weight:600;padding:3px 5px;border-radius:4px;}
+  .btn-link:hover{background:var(--navy-soft);}
+  .quick-nav{position:sticky;top:0;z-index:40;background:rgba(255,255,255,.96);backdrop-filter:blur(6px);border-bottom:1px solid var(--border);margin-bottom:20px;}
+  .quick-nav-inner{max-width:1320px;margin:0 auto;padding:7px 24px;display:flex;gap:4px 18px;flex-wrap:wrap;font-size:12px;}
+  .quick-nav-inner a{color:var(--muted);text-decoration:none;font-weight:600;padding:2px 0;border-bottom:2px solid transparent;}
+  .quick-nav-inner a:hover{color:var(--navy);border-bottom-color:var(--navy);}
+  .sec{margin-bottom:24px;scroll-margin-top:54px;}
+  .sec-head{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin-bottom:10px;flex-wrap:wrap;}
+  h2{font-size:16.5px;margin:0;font-weight:700;color:var(--text);display:flex;align-items:center;gap:7px;}
+  h2::before{content:"";width:4px;height:15px;background:var(--navy);border-radius:2px;display:inline-block;}
+  .sub-note{color:var(--muted);font-size:12px;}
+  .card{background:var(--card);border:1px solid var(--border);border-radius:9px;padding:14px 16px;}
+  .tip-ico{display:inline-flex;align-items:center;justify-content:center;width:14px;height:14px;border:1px solid #b8c2cf;border-radius:50%;font-size:10px;color:#7a8798;background:#fff;vertical-align:middle;cursor:help;margin-left:3px;flex-shrink:0;user-select:none;font-weight:600;}
+  .tip-ico:hover{border-color:var(--navy);color:var(--navy);}
+  #tip-float{position:fixed;z-index:9999;max-width:350px;background:#182433;color:#f8fafc;padding:9px 11px;border-radius:6px;font-size:12px;line-height:1.6;box-shadow:0 6px 20px rgba(0,0,0,.2);pointer-events:auto;display:none;}
+
+  /* KPI 两行：同宽 5 列，第二行过程指标更紧凑 */
+  .kpi-row{display:grid;gap:10px;margin-bottom:6px;}
+  .kpi-row-1{grid-template-columns:repeat(5,1fr);margin-bottom:10px;}
+  .kpi-row-2{grid-template-columns:repeat(5,1fr);}
+  .kpi-row-label{font-size:11px;color:var(--muted);font-weight:600;margin:0 0 5px 2px;}
+  .kpi{background:#fff;border:1px solid var(--border);border-radius:8px;padding:11px 13px 10px;}
+  .kpi.danger{border-color:var(--red-border);background:#fffdfd;}
+  .kpi-top{display:flex;justify-content:space-between;align-items:center;gap:6px;}
+  .kpi-name{font-size:12.5px;color:#344054;font-weight:600;display:flex;align-items:center;gap:2px;}
+  .std-pill{font-size:11px;color:var(--muted);background:var(--bg);border:1px solid var(--border);padding:0 6px;border-radius:4px;white-space:nowrap;}
+  .kpi-val{font-size:24px;font-weight:700;color:var(--navy);margin:6px 0 3px;letter-spacing:.2px;line-height:1.15;}
+  .kpi.danger .kpi-val.kpi-bad{color:var(--red);}
+  .kpi-val.kpi-good{color:var(--green);}
+  .kpi-val.kpi-bad{color:var(--red);}
+  .kpi-sub{font-size:11.5px;color:var(--muted);line-height:1.45;}
+  .kpi-diff{font-size:11.5px;font-weight:700;margin:4px 0 2px;}
+  .kpi-diff.good{color:var(--green);} .kpi-diff.bad{color:var(--red);}
+  .kpi-row-2 .kpi{padding:6px 10px;border-radius:7px;}
+  .kpi-row-2 .kpi-name{font-size:11.5px;}
+  .kpi-row-2 .std-pill{font-size:10px;padding:0 4px;}
+  .kpi-val-line{display:flex;align-items:baseline;justify-content:space-between;gap:6px;margin:3px 0 1px;}
+  .kpi-row-2 .kpi-val{font-size:17px;margin:0;line-height:1.2;}
+  .kpi-diff-inline{font-size:10px;font-weight:700;white-space:nowrap;}
+  .kpi-diff-inline.good{color:var(--green);} .kpi-diff-inline.bad{color:var(--red);}
+  .kpi-row-2 .kpi-sub{font-size:10px;line-height:1.3;}
+  .result-box{background:#fff;border:1px solid var(--border);border-left:4px solid var(--navy);border-radius:8px;padding:11px 15px;margin-top:12px;}
+  .result-title{font-size:13px;font-weight:700;margin-bottom:5px;color:var(--navy);}
+  .result-item{font-size:12.6px;color:#344054;margin-bottom:4px;line-height:1.6;}
+  .result-item:last-child{margin-bottom:0;}
+
+  .entry-banner{margin-top:12px;background:linear-gradient(90deg,#f3f7fc 0%,#ffffff 100%);border:1px solid var(--navy-border);border-radius:9px;padding:12px 16px;display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;}
+  .entry-title{font-size:14px;font-weight:700;color:var(--navy);display:flex;align-items:center;gap:8px;flex-wrap:wrap;}
+  .entry-desc{font-size:12px;color:#475467;margin-top:3px;}
+  .entry-stats{display:flex;gap:14px;flex-wrap:wrap;margin-top:6px;font-size:11.5px;color:#344054;}
+  .entry-stats b{color:var(--red);}
+
+  /* 评分：扁平横向综合条 + 四维一排 */
+  .score-grid{display:flex;flex-direction:column;gap:10px;}
+  .total-box{background:#fff;border:1px solid var(--border);border-radius:9px;padding:10px 16px;display:flex;flex-direction:row;align-items:center;gap:14px 24px;flex-wrap:wrap;}
+  .total-num{font-size:32px;font-weight:700;color:var(--navy);line-height:1;margin:0;}
+  .total-num small{font-size:13px;font-weight:400;color:var(--muted);margin-left:3px;}
+  .total-formula{font-size:11.8px;color:#344054;line-height:1.5;}
+  .dim-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;}
+  .dim-card{background:#fff;border:1px solid var(--border);border-radius:8px;padding:10px 12px;}
+  .dim-top{display:flex;justify-content:space-between;align-items:center;gap:8px;}
+  .dim-name{font-size:13px;font-weight:700;display:flex;align-items:center;gap:4px;}
+  .dim-score{font-size:23px;font-weight:700;color:var(--navy);line-height:1;}
+  .dim-math{font-size:11px;color:#344054;margin:6px 0 5px;padding:2px 6px;background:var(--bg);border-radius:4px;display:flex;flex-wrap:wrap;gap:4px 8px;align-items:center;justify-content:space-between;}
+  .plus{color:var(--green);font-weight:700;} .minus{color:var(--red);font-weight:700;}
+  .type-tags{display:flex;flex-wrap:wrap;gap:3px;margin-bottom:5px;}
+  .ttag{font-size:10.5px;padding:0 5px;border-radius:3px;line-height:1.45;}
+  .ttag-bad{background:var(--red-bg);color:var(--red);}
+  .ttag-good{background:var(--green-bg);color:var(--green);}
+  .dim-con{font-size:11.6px;color:#475467;line-height:1.5;}
+  .sample-warn{background:var(--amber-bg);border:1px solid var(--amber-border);color:#8a3b00;font-size:10.5px;padding:3px 6px;border-radius:4px;margin-bottom:5px;}
+
+  /* 复盘摘要 / 合规 / 学习计划 */
+  .summary-list{display:flex;flex-direction:column;gap:8px;}
+  .sum-item{background:#fff;border:1px solid var(--border);border-left:3px solid var(--red);border-radius:8px;padding:11px 15px;display:grid;grid-template-columns:32px 1fr;gap:10px;}
+  .sum-item:nth-child(3){border-left-color:var(--navy);}
+  .sum-no{font-size:19px;font-weight:700;color:#c9d2de;line-height:1.2;}
+  .sum-title{font-weight:700;font-size:13.8px;margin-bottom:4px;line-height:1.45;}
+  .sum-evi{font-size:12.3px;color:#475467;margin-top:4px;line-height:1.58;}
+  .sum-evi b{color:#1d2939;}
+  .sum-act{font-size:12.3px;color:#1d3b5a;margin-top:5px;line-height:1.55;}
+  details.fold.sum-card{margin-bottom:8px;border-left:3px solid var(--red);}
+  details.fold.sum-card:nth-child(3){border-left-color:var(--navy);}
+  details.fold.sum-card summary{padding:8px 13px;gap:8px;font-size:13px;}
+  details.fold.sum-card summary::after{content:"展开证据 ▾";flex-shrink:0;font-size:11.5px;}
+  details.fold.sum-card[open] summary::after{content:"收起 ▴";}
+  .sum-hd{display:flex;align-items:baseline;gap:10px;flex:1;min-width:0;}
+  .sum-idx{font-size:17px;font-weight:700;color:#c9d2de;line-height:1;}
+  .sum-ttl{font-weight:700;font-size:13.2px;line-height:1.45;color:var(--text);}
+  .sum-always{padding:7px 13px 10px 48px;}
+  .sum-always .sum-act{margin-top:0;font-size:12px;}
+  details.fold.sum-card .fold-body{padding:9px 13px 10px 48px;font-size:12px;color:#475467;line-height:1.6;border-top:none;background:#fcfcfd;}
+  .dim-detail{margin-top:2px;}
+  .dim-toggle{margin-top:6px;padding:0;font-size:11px;color:#667085;}
+  .dim-toggle:hover{color:var(--navy);}
+  .comp-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;}
+  .comp-item{background:#fffdf8;border:1px solid var(--amber-border);border-left:3px solid var(--amber);border-radius:6px;padding:9px 12px;font-size:12px;color:#475467;line-height:1.58;}
+  .comp-item b{color:#8a3b00;display:block;margin-bottom:2px;font-size:12.2px;}
+  .learn-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;}
+  .learn-card{background:#fff;border:1px solid var(--border);border-radius:8px;padding:12px 14px;}
+  .learn-title{font-weight:700;font-size:13px;margin-bottom:5px;}
+  .learn-body{font-size:12px;color:#475467;line-height:1.58;margin-bottom:6px;}
+  .learn-check{font-size:11.8px;color:var(--green);font-weight:600;line-height:1.5;}
+
+  /* 话术模块与紧凑卡片 */
+  .mod-tabs{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px;}
+  .mod-tab{border:1px solid var(--border-strong);background:#fff;color:#344054;border-radius:6px;padding:6px 12px;font-size:13px;font-weight:600;display:flex;align-items:center;gap:6px;transition:all .15s;}
+  .mod-tab:hover{border-color:var(--navy);color:var(--navy);}
+  .mod-tab.active{background:var(--navy);border-color:var(--navy);color:#fff;}
+  .mod-tab .cnt{font-size:11px;padding:0 5px;border-radius:9px;background:var(--bg);color:var(--muted);font-weight:500;}
+  .mod-tab.active .cnt{background:rgba(255,255,255,.2);color:#fff;}
+  .mod-brief{background:#fff;border:1px solid var(--border);border-radius:7px;padding:9px 13px;margin-bottom:10px;}
+  .mod-brief-main{font-size:12.8px;color:var(--text);font-weight:500;line-height:1.55;}
+  .mod-brief-tip{font-size:12px;color:var(--navy);margin-top:3px;line-height:1.5;}
+  .filter-bar{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:10px;flex-wrap:wrap;}
+  .filter-pills{display:flex;gap:5px;flex-wrap:wrap;}
+  .fpill{border:1px solid var(--border);background:#fff;border-radius:14px;padding:3px 11px;font-size:12px;color:var(--muted);}
+  .fpill.active{background:var(--navy-soft);border-color:var(--navy-border);color:var(--navy);font-weight:600;}
+  .pager{display:flex;justify-content:center;align-items:center;gap:6px;margin:12px 0 2px;flex-wrap:wrap;}
+  .pager button{border:1px solid var(--border);background:#fff;color:var(--text);min-width:30px;height:29px;border-radius:5px;padding:0 9px;font-size:12px;}
+  .pager button.cur{background:var(--navy);border-color:var(--navy);color:#fff;font-weight:600;}
+  .pager button:disabled{opacity:.45;cursor:not-allowed;}
+  .pager-info{font-size:11.5px;color:var(--muted);margin-left:5px;}
+
+  .rcard{background:#fff;border:1px solid var(--border);border-radius:9px;margin-bottom:10px;overflow:hidden;scroll-margin-top:64px;transition:border-color .2s, box-shadow .2s;}
+  .rcard.flash{border-color:var(--navy);box-shadow:0 0 0 3px rgba(29,59,90,.16);}
+  .rcard.prob-card{border-left:3px solid var(--red);}
+  .rcard.good-card{border-left:3px solid var(--green);}
+  .rcard-head{padding:9px 14px;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;background:#fcfcfd;border-bottom:1px solid var(--border);}
+  .rcard-title{display:flex;align-items:center;gap:6px;flex-wrap:wrap;}
+  .badge{display:inline-block;font-size:11px;padding:1px 6px;border-radius:4px;font-weight:600;line-height:1.5;white-space:nowrap;}
+  .badge-red{background:var(--red-bg);color:var(--red);border:1px solid var(--red-border);}
+  .badge-green{background:var(--green-bg);color:var(--green);border:1px solid var(--green-border);}
+  .badge-navy{background:var(--navy-soft);color:var(--navy);border:1px solid var(--navy-border);}
+  .badge-gray{background:var(--bg);color:var(--muted);border:1px solid var(--border);}
+  .badge-amber{background:var(--amber-bg);color:var(--amber);border:1px solid var(--amber-border);}
+  .rcard-type{font-size:13.5px;font-weight:700;}
+  .rcard-actions{display:flex;align-items:center;gap:6px;}
+  .compact-grid{display:grid;grid-template-columns:1.15fr 1.2fr .85fr;}
+  .compact-grid .cell{padding:10px 13px;}
+  .compact-grid .cell + .cell{border-left:1px solid var(--border);}
+  .cell{padding:12px 15px;}
+  .block-label{font-size:11.5px;font-weight:700;color:var(--navy);margin-bottom:6px;display:flex;align-items:center;gap:5px;}
+  .block-label::before{content:"";width:5px;height:5px;border-radius:50%;background:var(--navy);display:inline-block;}
+  .quote-box{background:#f8f9fb;border:1px solid #eceff3;border-radius:6px;padding:7px 9px;margin-bottom:6px;}
+  .q-meta{font-size:11px;color:var(--muted);margin-bottom:3px;display:flex;flex-wrap:wrap;gap:5px;align-items:center;}
+  .q-text{font-size:12.5px;color:#1d2939;line-height:1.6;}
+  .compact-grid .q-text{font-size:12px;line-height:1.55;}
+  .short-note{font-size:12px;color:#475467;line-height:1.55;}
+  .rec-box{background:#f5f9fe;border:1px solid var(--navy-border);border-radius:6px;padding:8px 10px;height:calc(100% - 23px);}
+  .rec-style{font-size:11.5px;font-weight:700;color:var(--navy);display:flex;justify-content:space-between;align-items:center;margin-bottom:4px;}
+  .rec-text{font-size:12.6px;line-height:1.62;color:#16304a;}
+  .points-list{margin:0;padding-left:16px;font-size:12px;color:#344054;}
+  .points-list li{margin-bottom:5px;line-height:1.52;}
+  .points-list li:last-child{margin-bottom:0;}
+  .expand-row{margin-top:8px;padding-top:6px;border-top:1px dashed #e4e7ec;display:flex;justify-content:space-between;align-items:center;}
+  .grid-r1{display:grid;grid-template-columns:1fr 1.08fr;border-bottom:1px solid var(--border);}
+  .grid-r2{display:grid;grid-template-columns:2fr 1fr;}
+  .grid-r1 .cell + .cell{border-left:1px solid var(--border);}
+  .grid-r2 .cell + .cell{border-left:1px solid var(--border);}
+  .ctx-sum{font-size:12px;color:#475467;line-height:1.55;margin-top:4px;}
+  .diag-text{font-size:12.6px;color:#1d2939;line-height:1.6;margin-bottom:7px;}
+  .diag-sub{font-size:11.8px;color:#475467;line-height:1.55;margin-bottom:6px;padding-left:8px;border-left:2px solid #d0d5dd;}
+  .diag-sub.signal{border-left-color:var(--navy-border);background:#fafcff;padding:5px 8px;}
+  .diag-score{font-size:11.8px;color:var(--red);font-weight:600;background:var(--red-bg);border-radius:5px;padding:5px 8px;margin-top:6px;}
+  .diag-score.good-score{color:var(--green);background:var(--green-bg);}
+  .compliance-box{background:var(--amber-bg);border:1px solid var(--amber-border);border-radius:5px;padding:6px 9px;font-size:11.8px;color:#8a3b00;margin-top:6px;line-height:1.5;}
+  .tone-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;}
+  .tone-box{border:1px solid var(--border);border-radius:6px;padding:8px 10px;background:#fff;}
+  .tone-box.rec{border:1.5px solid var(--navy);background:#f8fbff;}
+  .tone-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:4px;font-size:11.8px;font-weight:700;color:#344054;}
+  .tone-text{font-size:12.4px;line-height:1.62;color:#1d2939;}
+  .tmpl-box{background:var(--navy-soft);border:1px solid var(--navy-border);border-radius:6px;padding:8px 10px;font-size:12.4px;line-height:1.65;color:#16304a;margin-bottom:6px;}
+  .tmpl-box mark{background:#d9e8f7;color:#16304a;border-radius:3px;padding:0 2px;}
+  .rec-text mark{background:#fdecc8;color:#7a3e00;border-radius:3px;padding:0 2px;}
+  .var-note{font-size:11.8px;color:var(--muted);margin-bottom:6px;}
+  .pair-item{border:1px solid var(--border);border-radius:6px;padding:7px 9px;margin-bottom:6px;background:#fff;}
+  .pair-row{font-size:12px;margin-bottom:4px;line-height:1.5;}
+  .pair-row:last-child{margin-bottom:0;}
+  .pair-tag{font-size:10.5px;font-weight:700;padding:1px 4px;border-radius:3px;margin-right:4px;}
+  .pt-a{background:#eef2f6;color:#475467;} .pt-b{background:var(--amber-bg);color:var(--amber);}
+  .cmt-pair-summary{font-size:11.8px;color:var(--navy);background:var(--navy-soft);padding:6px 9px;border-radius:5px;margin-top:5px;}
+  .quick-3{background:#fff;border:1px solid var(--border);border-radius:8px;overflow:hidden;margin-bottom:12px;}
+  .q3-row{display:grid;grid-template-columns:120px 1fr 1.3fr;border-bottom:1px solid var(--border);}
+  .q3-row:last-child{border-bottom:none;}
+  .q3-cell{padding:9px 12px;font-size:12.3px;line-height:1.55;}
+  .q3-cell + .q3-cell{border-left:1px solid var(--border);}
+  .q3-old{background:#fffafa;color:#7a271a;} .q3-new{background:#f8fbff;color:#1d3b5a;}
+
+  /* 证据折叠 */
+  details.fold{background:#fff;border:1px solid var(--border);border-radius:9px;overflow:hidden;}
+  details.fold summary{cursor:pointer;padding:11px 15px;font-weight:700;font-size:14px;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;}
+  details.fold summary::-webkit-details-marker{display:none;}
+  details.fold summary::after{content:"展开 ▾";font-size:12px;font-weight:500;color:var(--navy);}
+  details.fold[open] summary::after{content:"收起 ▴";}
+  .fold-summary-note{font-weight:400;font-size:11.8px;color:var(--muted);}
+  details.fold .fold-body{padding:13px 15px;border-top:1px solid var(--border);}
+  details.fold:not([open]) > .fold-body{display:none !important;}
+  .eq-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;}
+  .eq-box h4{margin:0 0 6px;font-size:12.5px;color:var(--navy);}
+  .eq-box ul{margin:0;padding-left:16px;font-size:11.8px;color:#475467;line-height:1.58;}
+  .eq-box li{margin-bottom:6px;}
+  .footer-note{text-align:center;color:var(--faint);font-size:11.5px;margin-top:24px;line-height:1.7;}
+
+  /* 二级页通用 */
+  .overlay{position:fixed;inset:0;background:var(--bg);z-index:1000;display:none;flex-direction:column;}
+  .overlay.open{display:flex;}
+  .ov-head{background:#fff;border-bottom:1px solid var(--border);padding:12px 22px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;flex-shrink:0;}
+  .ov-title{font-weight:700;font-size:16.5px;}
+  .ov-body{flex:1;overflow-y:auto;padding:16px 22px 56px;}
+  .ov-inner{max-width:1240px;margin:0 auto;}
+  .ov-anchor-bar{position:sticky;top:-16px;z-index:20;background:rgba(245,247,250,.96);backdrop-filter:blur(4px);padding:6px 0 10px;display:flex;gap:6px;flex-wrap:wrap;border-bottom:1px solid var(--border);margin-bottom:14px;}
+  .ov-anchor-bar button{border:1px solid var(--border);background:#fff;border-radius:14px;padding:3px 11px;font-size:12px;color:#344054;font-weight:600;}
+  .ov-anchor-bar button:hover{border-color:var(--navy);color:var(--navy);}
+  .ov-sec{background:#fff;border:1px solid var(--border);border-radius:10px;padding:15px 18px;margin-bottom:16px;scroll-margin-top:54px;}
+  .ov-sec-head{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin-bottom:12px;flex-wrap:wrap;}
+  .ov-sec-title{font-size:15px;font-weight:700;color:var(--text);display:flex;align-items:center;gap:8px;}
+  .ov-sec-title::before{content:"";width:4px;height:14px;background:var(--navy);border-radius:2px;}
+  .tl-table{width:100%;border-collapse:collapse;background:#fff;}
+  .tl-table th{background:#f8f9fb;text-align:left;font-size:11.8px;color:var(--muted);font-weight:600;padding:8px 10px;border-bottom:1px solid var(--border);}
+  .tl-table td{font-size:12px;padding:8px 10px;border-bottom:1px solid var(--border);vertical-align:top;line-height:1.52;}
+  .tl-table tr:last-child td{border-bottom:none;}
+  .table-wrap{overflow-x:auto;border:1px solid var(--border);border-radius:7px;}
+
+  /* 直播大屏深色面板 + 扁平流量结构与主漏斗 */
+  .big-screen{background:#142840;color:#f8fafc;border-radius:10px;padding:12px 14px;}
+  .bs-head{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;border-bottom:1px solid rgba(255,255,255,.12);padding-bottom:7px;margin-bottom:10px;}
+  .bs-title{font-size:14px;font-weight:700;letter-spacing:.3px;}
+  .bs-sub{font-size:11px;color:#b8c7d9;}
+  .bs-groups{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;}
+  .bs-group{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.09);border-radius:7px;padding:8px 10px;}
+  .bs-group-title{font-size:11.5px;font-weight:700;color:#9cc4ee;margin-bottom:6px;}
+  .bs-items{display:grid;grid-template-columns:repeat(2,1fr);gap:6px 10px;}
+  .bs-item-name{font-size:10.5px;color:#b8c7d9;display:flex;align-items:center;line-height:1.3;}
+  .bs-item-val{font-size:16px;font-weight:700;color:#ffffff;margin-top:2px;line-height:1.2;}
+  .bs-item-val.hot{color:#ff9f8f;}
+  .screen-bottom-grid{display:grid;grid-template-columns:1fr;gap:8px;margin-top:10px;}
+  .flat-panel{background:#fff;border:1px solid var(--border);border-radius:8px;padding:10px 12px;}
+  .traffic-flat{margin-top:10px;display:flex;align-items:center;gap:12px;background:#fff;border:1px solid var(--border);border-radius:8px;padding:8px 12px;flex-wrap:wrap;}
+  .pf-grid{display:grid;grid-template-columns:1.22fr 1.06fr 0.8fr 1fr;gap:10px;margin-top:10px;align-items:start;}
+  .pf-row{display:flex;align-items:center;gap:6px;margin-bottom:5px;}
+  .pf-name{width:58px;font-size:10.5px;color:#344054;font-weight:600;text-align:right;flex-shrink:0;white-space:nowrap;}
+  .pf-track{flex:1;height:20px;background:#f2f5f9;border-radius:4px;overflow:hidden;}
+  .pf-fill{height:100%;border-radius:4px;}
+  .pf-pct{width:42px;font-size:11px;font-weight:700;color:#1d3b5a;text-align:right;flex-shrink:0;}
+  .traffic-bar-wrap{background:#fff;border:1px solid var(--border);border-radius:8px;padding:10px 14px;}
+  .traffic-bar{height:14px;border-radius:7px;overflow:hidden;display:flex;background:#e4e7ec;margin:10px 0 8px;}
+  .traffic-paid{background:var(--navy);} .traffic-natural{background:#84b6e8;}
+
+  /* 扁平主漏斗 */
+  .funnel-grid{display:grid;grid-template-columns:1fr;gap:10px;}
+  .funnel-box{background:#fff;border:1px solid var(--border);border-radius:8px;padding:10px 12px;}
+  .f-step{margin-bottom:3px;}
+  .f-bar-row{display:flex;align-items:center;gap:8px;}
+  .f-label{width:104px;font-size:11.5px;font-weight:600;color:#344054;text-align:right;flex-shrink:0;}
+  .f-bar{height:23px;border-radius:4px;background:var(--navy);color:#fff;font-size:11.5px;font-weight:700;display:flex;align-items:center;padding:0 9px;min-width:62px;white-space:nowrap;}
+  .f-step.s-good .f-bar{background:#1e5c45;}
+  .f-step.s-bad .f-bar{background:var(--red);}
+  .f-conv{margin:2px 0 1px 112px;font-size:11.3px;display:flex;flex-wrap:wrap;align-items:center;gap:6px;line-height:1.35;}
+  .f-note{font-size:11px;color:#475467;margin-left:112px;margin-bottom:3px;line-height:1.35;}
+
+  /* 曲线 */
+  .chart-wrap{position:relative;width:100%;}
+  .mini-chart-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:10px;}
+  .mini-chart-box{border:1px solid var(--border);border-radius:8px;padding:8px 10px;background:#fcfcfd;}
+  .mini-chart-title{font-size:12px;font-weight:700;color:#344054;margin-bottom:4px;display:flex;justify-content:space-between;}
+  #curve-hover-tip{position:absolute;pointer-events:none;display:none;background:#182433;color:#fff;font-size:11.5px;padding:6px 9px;border-radius:5px;line-height:1.5;z-index:50;white-space:nowrap;box-shadow:0 4px 12px rgba(0,0,0,.2);}
+  .ev-flag{cursor:pointer;}
+  .ev-flag:hover text{font-weight:700;}
+
+  /* 评论与数据复盘结论 */
+  .cmt-stat-row{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:12px;}
+  .cmt-stat{border:1px solid var(--border);border-radius:7px;padding:9px 11px;background:#f8fafc;}
+  .cmt-stat-v{font-size:20px;font-weight:700;color:var(--navy);}
+  .cmt-stat-v.bad{color:var(--red);}
+  .cmt-stat-n{font-size:11.8px;color:#475467;margin-top:2px;line-height:1.45;}
+  .cmt-analysis-grid{display:grid;grid-template-columns:1.5fr 1fr;gap:12px;margin-bottom:14px;}
+  .ubar-row{margin-bottom:8px;}
+  .ubar-top{display:flex;justify-content:space-between;font-size:12px;margin-bottom:2px;}
+  .ubar{height:8px;background:#eef2f6;border-radius:4px;overflow:hidden;}
+  .ubar-in{height:100%;background:var(--navy);border-radius:4px;}
+  .dr-list{display:flex;flex-direction:column;gap:10px;}
+  .dr-item{border:1px solid var(--border);border-radius:8px;padding:12px 14px;background:#fff;}
+  .dr-title{font-size:13.6px;font-weight:700;color:var(--navy);margin-bottom:6px;}
+  .dr-line{font-size:12.3px;color:#344054;line-height:1.62;margin-bottom:4px;}
+  .dr-next{font-size:12px;color:#1d5c43;background:var(--green-bg);border-radius:5px;padding:6px 9px;margin-top:6px;line-height:1.55;}
+
+  /* 逐字稿段卡 */
+  .seg-card{background:#fff;border:1px solid var(--border);border-radius:9px;margin-bottom:10px;padding:12px 16px;scroll-margin-top:60px;}
+  .seg-card.hl{border:2px solid var(--navy);background:#f8fbff;}
+  .seg-top{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:6px;align-items:center;}
+  .seg-title{font-weight:700;font-size:13px;}
+  .seg-meta{font-size:11.8px;color:var(--muted);display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;}
+  .seg-text{font-size:12.6px;line-height:1.75;color:#344054;background:#f8f9fb;border-radius:6px;padding:9px 11px;margin:6px 0 7px;}
+  .seg-note{font-size:12px;color:#475467;}
+  .seg-links{display:flex;flex-wrap:wrap;gap:6px;margin-top:7px;}
+  .search-row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:12px;background:#fff;padding:10px 12px;border:1px solid var(--border);border-radius:8px;}
+  .search-row input[type=text]{border:1px solid var(--border-strong);border-radius:6px;padding:6px 10px;font-size:12.5px;flex:1;min-width:180px;}
+  .search-row select{border:1px solid var(--border-strong);border-radius:6px;padding:6px 9px;font-size:12.5px;background:#fff;}
+
+  mark{background:#fdecc8;color:#7a3e00;border-radius:3px;padding:0 2px;}
+
+  @media (max-width:1080px){
+    .kpi-row-1,.kpi-row-2{grid-template-columns:repeat(5,1fr);}
+    .score-grid,.funnel-grid,.cmt-analysis-grid,.screen-bottom-grid{grid-template-columns:1fr;}
+    .pf-grid{grid-template-columns:1fr 1fr;}
+    .dim-grid{grid-template-columns:repeat(2,1fr);}
+    .compact-grid{grid-template-columns:1fr;}
+    .compact-grid .cell + .cell{border-left:none;border-top:1px solid var(--border);}
+    .rec-box{height:auto;}
+    .grid-r1,.grid-r2{grid-template-columns:1fr;}
+    .grid-r1 .cell + .cell,.grid-r2 .cell + .cell{border-left:none;border-top:1px solid var(--border);}
+    .learn-grid,.eq-grid,.comp-grid,.mini-chart-grid{grid-template-columns:1fr;}
+    .bs-groups{grid-template-columns:repeat(2,1fr);}
+    .cmt-stat-row{grid-template-columns:repeat(2,1fr);}
+  }
+  @media (max-width:640px){
+    .wrap{padding:0 13px 40px;}
+    .topbar-inner{padding:13px;align-items:flex-start;}
+    h1{font-size:17px;}
+    .pf-grid{grid-template-columns:1fr;}
+    .sum-always,.sum-card .fold-body{padding-left:13px;}
+    .kpi-row-1,.kpi-row-2,.dim-grid{grid-template-columns:1fr 1fr;}
+    .kpi-val{font-size:20px;}
+    .std-pill{font-size:10px;padding:0 4px;}
+    .kpi-name{font-size:12px;}
+    .tone-grid{grid-template-columns:1fr;}
+    .sum-item{grid-template-columns:1fr;gap:2px;}
+    .q3-row{grid-template-columns:1fr;}
+    .q3-cell + .q3-cell{border-left:none;border-top:1px solid var(--border);}
+    .ov-body{padding:12px 12px 44px;}
+    .ov-head{padding:10px 12px;}
+    .ov-sec{padding:12px;}
+    .f-label{width:88px;font-size:11px;}
+    .f-conv,.f-note{margin-left:96px;}
+    .bs-items{grid-template-columns:repeat(2,1fr);}
+    .quick-nav{display:none;}
+  }
+  @media print{
+    .quick-nav,.top-actions,.pager,.btn-link,.filter-bar,.rcard-actions{display:none!important;}
+    .rcard{break-inside:avoid;}
+    body{background:#fff;}
+    .overlay{display:none!important;}
+  }
+</style>
+</head>
+<body>
+<div class="topbar">
+  <div class="topbar-inner">
+    <div>
+      <h1 id="r-title"></h1>
+      <div class="meta-row" id="r-meta"></div>
+    </div>
+    <div class="top-actions">
+      <button class="btn btn-red" onclick="openOverlay('data')">进入数据复盘与逐字稿分析 →</button>
+      <button class="btn" onclick="window.print()">打印 / 存 PDF</button>
+    </div>
+  </div>
+</div>
+
+<nav class="quick-nav">
+  <div class="quick-nav-inner">
+    <a href="#sec-overview">数据概览</a>
+    <a href="#sec-scores">四维评分</a>
+    <a href="#sec-summary">复盘摘要</a>
+    <a href="#talk-sec">话术复盘与提升</a>
+    <a href="#sec-learn">学习计划</a>
+    <a href="#sec-compliance">合规风险提醒</a>
+  </div>
+</nav>
+
+<div class="wrap">
+  <!-- 1. 数据概览 -->
+  <section class="sec" id="sec-overview" data-sec="overview">
+    <div class="sec-head">
+      <h2>数据概览</h2>
+      <div class="top-actions">
+        <span class="sub-note" id="ov-sub-note">统一取直播大屏口径</span>
+        <button class="btn btn-primary btn-sm" onclick="openResultOverlay()">查看结果摘要 →</button>
+      </div>
+    </div>
+    <div class="kpi-row kpi-row-1" id="kpi-row-1"></div>
+    <div class="kpi-row kpi-row-2" style="margin-top:4px;" id="kpi-row-2"></div>
+  </section>
+
+  <!-- 2. 四维评分 -->
+  <section class="sec" id="sec-scores" data-sec="scores">
+    <div class="sec-head">
+      <h2>四维评分</h2>
+      <div class="top-actions">
+        <span class="sub-note">已取消权重 · 综合分 = 100 −（累计扣分 − 优秀加分）· 不设等级标签</span>
+        <button class="btn btn-sm" id="dim-all-btn" onclick="toggleAllDimDetail()">展开全部简评</button>
+      </div>
+    </div>
+    <div class="score-grid">
+      <div class="total-box" id="total-box"></div>
+      <div class="dim-grid" id="dim-grid"></div>
+    </div>
+  </section>
+
+  <!-- 3. 复盘摘要 -->
+  <section class="sec" id="sec-summary" data-sec="summary">
+    <div class="sec-head">
+      <h2>复盘摘要</h2>
+      <span class="sub-note">问题结论 → 原话与数据证据 → 改进方向 · 点击按钮直达对应话术卡</span>
+    </div>
+    <div class="summary-list" id="summary-list"></div>
+  </section>
+
+  <!-- 4. 话术复盘与提升 -->
+  <section class="sec" id="talk-sec" data-sec="talk">
+    <div class="sec-head">
+      <h2>话术复盘与提升（核心模块）</h2>
+      <div class="top-actions">
+        <span class="sub-note">默认紧凑折叠 · 每页 3 条</span>
+        <button class="btn btn-sm" onclick="setPageExpanded(true)">展开本页全部</button>
+        <button class="btn btn-sm" onclick="setPageExpanded(false)">收起本页全部</button>
+      </div>
+    </div>
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:10px;">
+      <button class="btn btn-red" onclick="openOverlay('data')">进入数据复盘与逐字稿分析 →</button>
+      <span class="sub-note">新媒体逐字稿分析：直播大屏与漏斗、4 指标曲线、评论拆解、话术对照与逐字稿精读（二级页）</span>
+    </div>
+    <div class="mod-tabs" id="mod-tabs"></div>
+    <div id="mod-content"></div>
+  </section>
+
+  <!-- 5. 学习计划 -->
+  <section class="sec" id="sec-learn" data-sec="learn">
+    <div class="sec-head">
+      <h2>学习计划</h2>
+      <span class="sub-note">围绕本场暴露的三个短板做针对性训练</span>
+    </div>
+    <div class="learn-grid" id="learn-grid"></div>
+  </section>
+
+  <!-- 6. 通用合规风险提醒（默认折叠，只呈现概述） -->
+  <section class="sec" id="sec-compliance" data-sec="compliance">
+    <details class="fold" id="comp-details">
+      <summary>
+        <span>通用合规风险提醒</span>
+        <span class="fold-summary-note" id="comp-summary-note"></span>
+      </summary>
+      <div class="fold-body">
+        <div class="comp-grid" id="comp-grid"></div>
+        <div class="sub-note" style="margin-top:8px;">以上均标 [待核验]，未套用未提供的品牌/法务词库；点击右上角“收起”恢复折叠。</div>
+      </div>
+    </details>
+  </section>
+
+  <div class="footer-note" id="foot-note"></div>
+</div>
+
+<!-- 二级页：新媒体逐字稿与数据复盘分析 -->
+<div class="overlay" id="ov">
+  <div class="ov-head">
+    <div>
+      <div class="ov-title">新媒体逐字稿与数据复盘分析</div>
+      <div class="sub-note">直播大屏（含漏斗与流量结构）· 直播曲线 · 评论内容分析 · 话术对照表 · 数据复盘结论 ｜ 按 ESC 返回一级报告</div>
+    </div>
+    <div class="top-actions">
+      <button class="btn" id="ov-btn-data" onclick="setOvTab('data')">数据复盘总览</button>
+      <button class="btn" id="ov-btn-seg" onclick="setOvTab('seg')">逐字稿分段精读</button>
+      <button class="btn btn-primary" id="close-ov" onclick="closeOverlay()">返回一级报告</button>
+    </div>
+  </div>
+  <div class="ov-body" id="ov-body"><div class="ov-inner" id="ov-content"></div></div>
+</div>
+
+<!-- 二级页：结果摘要 -->
+<div class="overlay" id="ov-result" style="z-index:1100;">
+  <div class="ov-head">
+    <div>
+      <div class="ov-title">结果摘要（数据层面）</div>
+      <div class="sub-note">对应数据概览的三条核心结论与证据口径说明 ｜ 按 ESC 或点右侧按钮返回</div>
+    </div>
+    <div class="top-actions">
+      <button class="btn btn-primary" onclick="closeResultOverlay()">返回一级报告</button>
+    </div>
+  </div>
+  <div class="ov-body" id="ov-result-body">
+    <div class="ov-inner">
+      <div id="result-page-list"></div>
+      <details class="fold" id="eq-details" style="margin-top:14px;">
+        <summary>
+          <span>证据质量与数据缺口说明</span>
+          <span class="fold-summary-note" id="eq-summary-note"></span>
+        </summary>
+        <div class="fold-body">
+          <div class="eq-grid" id="eq-grid"></div>
+          <div class="result-box" style="margin-top:10px;" id="eq-cross"></div>
+        </div>
+      </details>
+    </div>
+  </div>
+</div>
+
+<div id="tip-float"></div>
+
+<script>

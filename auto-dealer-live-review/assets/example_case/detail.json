@@ -1,0 +1,974 @@
+{
+  "info": {
+    "status": 0,
+    "data": {
+      "room": {
+        "room_id": "demo_room_001",
+        "title": "星澜S7与星澜M5下班专场 实车对比与用车答疑",
+        "start_time": 1794999600,
+        "end_time": 1795002000,
+        "owner_info": {
+          "account_name": "星澜汽车·青屿海岸店",
+          "dy_nickname": "星澜汽车·青屿海岸店",
+          "open_id": "demo_owner_open_0001",
+          "main_dy_open_id": "demo_owner_main_0001",
+          "dealer_id": 999901
+        }
+      }
+    }
+  },
+  "overviewCfg": {
+    "status": 0,
+    "data": {
+      "config_map": {
+        "100": {
+          "key": "watch_uv",
+          "name": "watch_uv"
+        },
+        "101": {
+          "key": "watch_count",
+          "name": "watch_count"
+        },
+        "102": {
+          "key": "show_uv",
+          "name": "show_uv"
+        },
+        "103": {
+          "key": "show_count",
+          "name": "show_count"
+        },
+        "104": {
+          "key": "cost",
+          "name": "cost"
+        },
+        "105": {
+          "key": "clue_uv",
+          "name": "clue_uv"
+        },
+        "106": {
+          "key": "form_count",
+          "name": "form_count"
+        },
+        "107": {
+          "key": "form_uv",
+          "name": "form_uv"
+        },
+        "108": {
+          "key": "watch_duration",
+          "name": "watch_duration"
+        },
+        "109": {
+          "key": "chat_uv",
+          "name": "chat_uv"
+        },
+        "110": {
+          "key": "clue_uv_watch_uv_ratio",
+          "name": "clue_uv_watch_uv_ratio"
+        },
+        "111": {
+          "key": "interaction_uv",
+          "name": "interaction_uv"
+        },
+        "112": {
+          "key": "interaction_ratio",
+          "name": "interaction_ratio"
+        },
+        "113": {
+          "key": "like_uv",
+          "name": "like_uv"
+        },
+        "114": {
+          "key": "like_count",
+          "name": "like_count"
+        },
+        "115": {
+          "key": "comment_uv",
+          "name": "comment_uv"
+        },
+        "116": {
+          "key": "comment_count",
+          "name": "comment_count"
+        },
+        "117": {
+          "key": "follow_uv",
+          "name": "follow_uv"
+        },
+        "118": {
+          "key": "follow_ratio",
+          "name": "follow_ratio"
+        },
+        "119": {
+          "key": "windmill_show_count",
+          "name": "windmill_show_count"
+        },
+        "120": {
+          "key": "windmill_click_count",
+          "name": "windmill_click_count"
+        },
+        "121": {
+          "key": "windmill_click_count_windmill_show_count_ratio",
+          "name": "windmill_click_count_windmill_show_count_ratio"
+        },
+        "122": {
+          "key": "card_show_count",
+          "name": "card_show_count"
+        },
+        "123": {
+          "key": "card_click_count",
+          "name": "card_click_count"
+        },
+        "124": {
+          "key": "windmill_card_click_uv",
+          "name": "windmill_card_click_uv"
+        },
+        "125": {
+          "key": "max_watch_uv_by_minute_max",
+          "name": "max_watch_uv_by_minute_max"
+        },
+        "126": {
+          "key": "max_watch_uv_by_minute_avg",
+          "name": "max_watch_uv_by_minute_avg"
+        },
+        "127": {
+          "key": "watch_count_over1m",
+          "name": "watch_count_over1m"
+        },
+        "128": {
+          "key": "promotion_traffic_ratio",
+          "name": "promotion_traffic_ratio"
+        },
+        "129": {
+          "key": "natural_traffic_ratio",
+          "name": "natural_traffic_ratio"
+        }
+      }
+    }
+  },
+  "overview": {
+    "status": 0,
+    "data": {
+      "data_map": {
+        "100": "820",
+        "101": "910",
+        "102": "16400",
+        "103": "22100",
+        "104": "386.40",
+        "105": "3",
+        "106": "1",
+        "107": "1",
+        "108": "38",
+        "109": "19",
+        "110": "0.37%",
+        "111": "41",
+        "112": "5.00%",
+        "113": "30",
+        "114": "260",
+        "115": "5",
+        "116": "18",
+        "117": "5",
+        "118": "0.61%",
+        "119": "520",
+        "120": "9",
+        "121": "1.73%",
+        "122": "410",
+        "123": "12",
+        "124": "19",
+        "125": "24",
+        "126": "18",
+        "127": "210",
+        "128": "68.0%",
+        "129": "32.0%"
+      }
+    }
+  },
+  "trendCfg": {
+    "status": 0,
+    "data": {
+      "config_map": {
+        "2": {
+          "key": "max_watch_uv_by_minute"
+        },
+        "7": {
+          "key": "comment_count_by_minute"
+        },
+        "9": {
+          "key": "clue_uv_by_minute"
+        },
+        "10": {
+          "key": "windmill_click_count_by_minute"
+        }
+      }
+    }
+  },
+  "trend": {
+    "status": 0,
+    "data": {
+      "points": [
+        {
+          "timestamp": 1794999600,
+          "data_map": {
+            "2": "4",
+            "7": "0",
+            "9": "0",
+            "10": "0"
+          }
+        },
+        {
+          "timestamp": 1794999660,
+          "data_map": {
+            "2": "6",
+            "7": "0",
+            "9": "0",
+            "10": "0"
+          }
+        },
+        {
+          "timestamp": 1794999720,
+          "data_map": {
+            "2": "9",
+            "7": "0",
+            "9": "0",
+            "10": "0"
+          }
+        },
+        {
+          "timestamp": 1794999780,
+          "data_map": {
+            "2": "12",
+            "7": "0",
+            "9": "0",
+            "10": "0"
+          }
+        },
+        {
+          "timestamp": 1794999840,
+          "data_map": {
+            "2": "15",
+            "7": "0",
+            "9": "0",
+            "10": "0"
+          }
+        },
+        {
+          "timestamp": 1794999900,
+          "data_map": {
+            "2": "14",
+            "7": "3",
+            "9": "0",
+            "10": "0"
+          }
+        },
+        {
+          "timestamp": 1794999960,
+          "data_map": {
+            "2": "16",
+            "7": "0",
+            "9": "0",
+            "10": "0"
+          }
+        },
+        {
+          "timestamp": 1795000020,
+          "data_map": {
+            "2": "18",
+            "7": "2",
+            "9": "0",
+            "10": "4"
+          }
+        },
+        {
+          "timestamp": 1795000080,
+          "data_map": {
+            "2": "17",
+            "7": "3",
+            "9": "0",
+            "10": "0"
+          }
+        },
+        {
+          "timestamp": 1795000140,
+          "data_map": {
+            "2": "19",
+            "7": "0",
+            "9": "0",
+            "10": "0"
+          }
+        },
+        {
+          "timestamp": 1795000200,
+          "data_map": {
+            "2": "20",
+            "7": "0",
+            "9": "0",
+            "10": "0"
+          }
+        },
+        {
+          "timestamp": 1795000260,
+          "data_map": {
+            "2": "16",
+            "7": "0",
+            "9": "0",
+            "10": "0"
+          }
+        },
+        {
+          "timestamp": 1795000320,
+          "data_map": {
+            "2": "14",
+            "7": "3",
+            "9": "0",
+            "10": "0"
+          }
+        },
+        {
+          "timestamp": 1795000380,
+          "data_map": {
+            "2": "17",
+            "7": "0",
+            "9": "0",
+            "10": "0"
+          }
+        },
+        {
+          "timestamp": 1795000440,
+          "data_map": {
+            "2": "19",
+            "7": "0",
+            "9": "0",
+            "10": "0"
+          }
+        },
+        {
+          "timestamp": 1795000500,
+          "data_map": {
+            "2": "21",
+            "7": "0",
+            "9": "0",
+            "10": "0"
+          }
+        },
+        {
+          "timestamp": 1795000560,
+          "data_map": {
+            "2": "22",
+            "7": "2",
+            "9": "0",
+            "10": "0"
+          }
+        },
+        {
+          "timestamp": 1795000620,
+          "data_map": {
+            "2": "20",
+            "7": "0",
+            "9": "1",
+            "10": "0"
+          }
+        },
+        {
+          "timestamp": 1795000680,
+          "data_map": {
+            "2": "19",
+            "7": "0",
+            "9": "0",
+            "10": "0"
+          }
+        },
+        {
+          "timestamp": 1795000740,
+          "data_map": {
+            "2": "18",
+            "7": "2",
+            "9": "0",
+            "10": "0"
+          }
+        },
+        {
+          "timestamp": 1795000800,
+          "data_map": {
+            "2": "20",
+            "7": "0",
+            "9": "0",
+            "10": "0"
+          }
+        },
+        {
+          "timestamp": 1795000860,
+          "data_map": {
+            "2": "23",
+            "7": "0",
+            "9": "0",
+            "10": "0"
+          }
+        },
+        {
+          "timestamp": 1795000920,
+          "data_map": {
+            "2": "24",
+            "7": "3",
+            "9": "0",
+            "10": "0"
+          }
+        },
+        {
+          "timestamp": 1795000980,
+          "data_map": {
+            "2": "22",
+            "7": "0",
+            "9": "0",
+            "10": "0"
+          }
+        },
+        {
+          "timestamp": 1795001040,
+          "data_map": {
+            "2": "21",
+            "7": "0",
+            "9": "0",
+            "10": "5"
+          }
+        },
+        {
+          "timestamp": 1795001100,
+          "data_map": {
+            "2": "19",
+            "7": "0",
+            "9": "0",
+            "10": "0"
+          }
+        },
+        {
+          "timestamp": 1795001160,
+          "data_map": {
+            "2": "18",
+            "7": "0",
+            "9": "0",
+            "10": "0"
+          }
+        },
+        {
+          "timestamp": 1795001220,
+          "data_map": {
+            "2": "20",
+            "7": "0",
+            "9": "0",
+            "10": "0"
+          }
+        },
+        {
+          "timestamp": 1795001280,
+          "data_map": {
+            "2": "21",
+            "7": "0",
+            "9": "0",
+            "10": "0"
+          }
+        },
+        {
+          "timestamp": 1795001340,
+          "data_map": {
+            "2": "22",
+            "7": "0",
+            "9": "0",
+            "10": "0"
+          }
+        },
+        {
+          "timestamp": 1795001400,
+          "data_map": {
+            "2": "20",
+            "7": "0",
+            "9": "0",
+            "10": "0"
+          }
+        },
+        {
+          "timestamp": 1795001460,
+          "data_map": {
+            "2": "19",
+            "7": "0",
+            "9": "0",
+            "10": "0"
+          }
+        },
+        {
+          "timestamp": 1795001520,
+          "data_map": {
+            "2": "18",
+            "7": "0",
+            "9": "2",
+            "10": "0"
+          }
+        },
+        {
+          "timestamp": 1795001580,
+          "data_map": {
+            "2": "17",
+            "7": "0",
+            "9": "0",
+            "10": "0"
+          }
+        },
+        {
+          "timestamp": 1795001640,
+          "data_map": {
+            "2": "19",
+            "7": "0",
+            "9": "0",
+            "10": "0"
+          }
+        },
+        {
+          "timestamp": 1795001700,
+          "data_map": {
+            "2": "21",
+            "7": "0",
+            "9": "0",
+            "10": "0"
+          }
+        },
+        {
+          "timestamp": 1795001760,
+          "data_map": {
+            "2": "20",
+            "7": "0",
+            "9": "0",
+            "10": "0"
+          }
+        },
+        {
+          "timestamp": 1795001820,
+          "data_map": {
+            "2": "19",
+            "7": "0",
+            "9": "0",
+            "10": "0"
+          }
+        },
+        {
+          "timestamp": 1795001880,
+          "data_map": {
+            "2": "18",
+            "7": "0",
+            "9": "0",
+            "10": "0"
+          }
+        },
+        {
+          "timestamp": 1795001940,
+          "data_map": {
+            "2": "16",
+            "7": "0",
+            "9": "0",
+            "10": "0"
+          }
+        }
+      ]
+    }
+  },
+  "trafficDetail": {
+    "status": 0,
+    "data": {
+      "source_total": [
+        {
+          "type": "lp_screen_live_watch_count_std",
+          "watch_account": 620
+        },
+        {
+          "type": "lp_screen_live_watch_count_natural",
+          "watch_account": 290
+        }
+      ]
+    }
+  },
+  "trafficTrend": {
+    "status": 0,
+    "data": {
+      "points": []
+    }
+  },
+  "profile": {
+    "status": 0,
+    "data": {
+      "kind_list": [
+        {
+          "kind_key": 1,
+          "detail_list": [
+            {
+              "detail_name": "24-30岁",
+              "detail_value": "38%"
+            },
+            {
+              "detail_name": "31-40岁",
+              "detail_value": "32%"
+            },
+            {
+              "detail_name": "18-23岁",
+              "detail_value": "16%"
+            },
+            {
+              "detail_name": "41-50岁",
+              "detail_value": "10%"
+            },
+            {
+              "detail_name": "unknown",
+              "detail_value": "4%"
+            }
+          ]
+        },
+        {
+          "kind_key": 2,
+          "detail_list": [
+            {
+              "detail_name": "man",
+              "detail_value": "56%"
+            },
+            {
+              "detail_name": "woman",
+              "detail_value": "41%"
+            },
+            {
+              "detail_name": "unknown",
+              "detail_value": "3%"
+            }
+          ]
+        },
+        {
+          "kind_key": 4,
+          "detail_list": [
+            {
+              "detail_name": "青屿市",
+              "detail_value": "34%"
+            },
+            {
+              "detail_name": "临川市",
+              "detail_value": "21%"
+            },
+            {
+              "detail_name": "海原市",
+              "detail_value": "17%"
+            },
+            {
+              "detail_name": "望江市",
+              "detail_value": "12%"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "imAnalysis": {
+    "status": 0,
+    "data": {
+      "im_msg_analysis_detail_list": [
+        {
+          "session_id": "demo_im_0",
+          "msg_cnt": 2
+        },
+        {
+          "session_id": "demo_im_1",
+          "msg_cnt": 2
+        },
+        {
+          "session_id": "demo_im_2",
+          "msg_cnt": 2
+        },
+        {
+          "session_id": "demo_im_3",
+          "msg_cnt": 2
+        },
+        {
+          "session_id": "demo_im_4",
+          "msg_cnt": 2
+        },
+        {
+          "session_id": "demo_im_5",
+          "msg_cnt": 2
+        },
+        {
+          "session_id": "demo_im_6",
+          "msg_cnt": 0
+        },
+        {
+          "session_id": "demo_im_7",
+          "msg_cnt": 0
+        },
+        {
+          "session_id": "demo_im_8",
+          "msg_cnt": 0
+        },
+        {
+          "session_id": "demo_im_9",
+          "msg_cnt": 0
+        },
+        {
+          "session_id": "demo_im_10",
+          "msg_cnt": 0
+        },
+        {
+          "session_id": "demo_im_11",
+          "msg_cnt": 0
+        },
+        {
+          "session_id": "demo_im_12",
+          "msg_cnt": 0
+        },
+        {
+          "session_id": "demo_im_13",
+          "msg_cnt": 0
+        },
+        {
+          "session_id": "demo_im_14",
+          "msg_cnt": 0
+        },
+        {
+          "session_id": "demo_im_15",
+          "msg_cnt": 0
+        },
+        {
+          "session_id": "demo_im_16",
+          "msg_cnt": 0
+        },
+        {
+          "session_id": "demo_im_17",
+          "msg_cnt": 0
+        },
+        {
+          "session_id": "demo_im_18",
+          "msg_cnt": 0
+        }
+      ]
+    }
+  },
+  "comments": {
+    "status": 0,
+    "data": {
+      "item_list": [
+        {
+          "msg_id": "demo_msg_1",
+          "room_id": "demo_room_001",
+          "event_time": 1794999910,
+          "text_content": "S7后排坐三个成年人挤不挤",
+          "nickname": "海风不冷",
+          "open_id": "demo_viewer_002"
+        },
+        {
+          "msg_id": "demo_msg_m1",
+          "room_id": "demo_room_001",
+          "event_time": 1794999932,
+          "text_content": "@青屿看车人 您好，感谢您在直播评论区咨询星澜汽车，关于车型报价、现车和购车方案，我们顾问可以帮您详细规划，欢迎留下您的需求。",
+          "nickname": "星澜汽车·青屿海岸店",
+          "open_id": "demo_owner_open_0001"
+        },
+        {
+          "msg_id": "demo_msg_2",
+          "room_id": "demo_room_001",
+          "event_time": 1795000020,
+          "text_content": "想看看雾蓝银实车颜色",
+          "nickname": "青屿看车人",
+          "open_id": "demo_viewer_001"
+        },
+        {
+          "msg_id": "demo_msg_m2",
+          "room_id": "demo_room_001",
+          "event_time": 1795000038,
+          "text_content": "@青屿看车人 您好，感谢您在直播评论区咨询星澜汽车，关于车型报价、现车和购车方案，我们顾问可以帮您详细规划，欢迎留下您的需求。",
+          "nickname": "星澜汽车·青屿海岸店",
+          "open_id": "demo_owner_open_0001"
+        },
+        {
+          "msg_id": "demo_msg_3",
+          "room_id": "demo_room_001",
+          "event_time": 1795000115,
+          "text_content": "有没有不带天窗的素车",
+          "nickname": "橘子汽水",
+          "open_id": "demo_viewer_003"
+        },
+        {
+          "msg_id": "demo_msg_m3",
+          "room_id": "demo_room_001",
+          "event_time": 1795000129,
+          "text_content": "@海风不冷 您好，感谢您在直播评论区咨询星澜汽车，关于车型报价、现车和购车方案，我们顾问可以帮您详细规划，欢迎留下您的需求。",
+          "nickname": "星澜汽车·青屿海岸店",
+          "open_id": "demo_owner_open_0001"
+        },
+        {
+          "msg_id": "demo_msg_4",
+          "room_id": "demo_room_001",
+          "event_time": 1795000140,
+          "text_content": "白色有现车吗",
+          "nickname": "青屿看车人",
+          "open_id": "demo_viewer_001"
+        },
+        {
+          "msg_id": "demo_msg_5",
+          "room_id": "demo_room_001",
+          "event_time": 1795000325,
+          "text_content": "置换补贴是不是要本品牌旧车",
+          "nickname": "海风不冷",
+          "open_id": "demo_viewer_002"
+        },
+        {
+          "msg_id": "demo_msg_m5",
+          "room_id": "demo_room_001",
+          "event_time": 1795000344,
+          "text_content": "@青屿看车人 您好，感谢您在直播评论区咨询星澜汽车，关于车型报价、现车和购车方案，我们顾问可以帮您详细规划，欢迎留下您的需求。",
+          "nickname": "星澜汽车·青屿海岸店",
+          "open_id": "demo_owner_open_0001"
+        },
+        {
+          "msg_id": "demo_msg_6",
+          "room_id": "demo_room_001",
+          "event_time": 1795000400,
+          "text_content": "再问一下素车到底有没有",
+          "nickname": "橘子汽水",
+          "open_id": "demo_viewer_003"
+        },
+        {
+          "msg_id": "demo_msg_m6",
+          "room_id": "demo_room_001",
+          "event_time": 1795000411,
+          "text_content": "@海风不冷 您好，感谢您在直播评论区咨询星澜汽车，关于车型报价、现车和购车方案，我们顾问可以帮您详细规划，欢迎留下您的需求。",
+          "nickname": "星澜汽车·青屿海岸店",
+          "open_id": "demo_owner_open_0001"
+        },
+        {
+          "msg_id": "demo_msg_7",
+          "room_id": "demo_room_001",
+          "event_time": 1795000580,
+          "text_content": "08那个配置……说错了，S7低配能买不",
+          "nickname": "橘子汽水",
+          "open_id": "demo_viewer_003"
+        },
+        {
+          "msg_id": "demo_msg_8",
+          "room_id": "demo_room_001",
+          "event_time": 1795000720,
+          "text_content": "首付一成能做吗",
+          "nickname": "山海旅人",
+          "open_id": "demo_viewer_004"
+        },
+        {
+          "msg_id": "demo_msg_9",
+          "room_id": "demo_room_001",
+          "event_time": 1795000950,
+          "text_content": "离地间隙多少厘米",
+          "nickname": "晚风听车",
+          "open_id": "demo_viewer_005"
+        },
+        {
+          "msg_id": "demo_msg_10",
+          "room_id": "demo_room_001",
+          "event_time": 1795001120,
+          "text_content": "主播声音有点好听",
+          "nickname": "青屿看车人",
+          "open_id": "demo_viewer_001"
+        },
+        {
+          "msg_id": "demo_msg_11",
+          "room_id": "demo_room_001",
+          "event_time": 1795001280,
+          "text_content": "不加装的版本到底什么价",
+          "nickname": "橘子汽水",
+          "open_id": "demo_viewer_003"
+        },
+        {
+          "msg_id": "demo_msg_m11",
+          "room_id": "demo_room_001",
+          "event_time": 1795001306,
+          "text_content": "@海风不冷 您好，感谢您在直播评论区咨询星澜汽车，关于车型报价、现车和购车方案，我们顾问可以帮您详细规划，欢迎留下您的需求。",
+          "nickname": "星澜汽车·青屿海岸店",
+          "open_id": "demo_owner_open_0001"
+        },
+        {
+          "msg_id": "demo_msg_12",
+          "room_id": "demo_room_001",
+          "event_time": 1795001350,
+          "text_content": "门店具体在青屿哪个区",
+          "nickname": "海风不冷",
+          "open_id": "demo_viewer_002"
+        },
+        {
+          "msg_id": "demo_msg_13",
+          "room_id": "demo_room_001",
+          "event_time": 1795001490,
+          "text_content": "混动保养贵不贵",
+          "nickname": "山海旅人",
+          "open_id": "demo_viewer_004"
+        },
+        {
+          "msg_id": "demo_msg_14",
+          "room_id": "demo_room_001",
+          "event_time": 1795001650,
+          "text_content": "隔音效果怎么样",
+          "nickname": "晚风听车",
+          "open_id": "demo_viewer_005"
+        },
+        {
+          "msg_id": "demo_msg_15",
+          "room_id": "demo_room_001",
+          "event_time": 1795001780,
+          "text_content": "明天下午能试驾吗",
+          "nickname": "青屿看车人",
+          "open_id": "demo_viewer_001"
+        },
+        {
+          "msg_id": "demo_msg_16",
+          "room_id": "demo_room_001",
+          "event_time": 1795001840,
+          "text_content": "质保几年",
+          "nickname": "海风不冷",
+          "open_id": "demo_viewer_002"
+        },
+        {
+          "msg_id": "demo_msg_17",
+          "room_id": "demo_room_001",
+          "event_time": 1795001910,
+          "text_content": "明白了，谢谢主播",
+          "nickname": "山海旅人",
+          "open_id": "demo_viewer_004"
+        },
+        {
+          "msg_id": "demo_msg_18",
+          "room_id": "demo_room_001",
+          "event_time": 1795001960,
+          "text_content": "晚安",
+          "nickname": "晚风听车",
+          "open_id": "demo_viewer_005"
+        }
+      ]
+    }
+  },
+  "clues": {
+    "status": 0,
+    "data": {
+      "clue_list": [
+        {
+          "retention_path": "小风车",
+          "phone": "",
+          "customer_name": ""
+        },
+        {
+          "retention_path": "私信",
+          "phone": "",
+          "customer_name": ""
+        },
+        {
+          "retention_path": "私信",
+          "phone": "",
+          "customer_name": ""
+        }
+      ]
+    }
+  },
+  "replay": {
+    "status": 0,
+    "data": {
+      "replay_url": "https://example.invalid/replay_1794999600_1795002000_record.m3u8"
+    }
+  },
+  "roomId": "demo_room_001",
+  "replayStartTs": 1794999600,
+  "isFictionalExample": true
+}
